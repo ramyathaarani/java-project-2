@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PricePerUnit | Best-Buy Comparator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">₹</div>
+    <div>
+      <h1>PricePerUnit</h1>
+      <p>Compare smarter. Save more.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <span class="eyebrow">SMART SHOPPING TOOL</span>
+      <h2>Find the <span>best buy</span> every time.</h2>
+      <p>Enter product prices and quantities to compare their unit prices instantly.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h3>Add a product</h3>
+          <p>Compare products in the same category and unit.</p>
+        </div>
+        <span class="step">01 / INPUT</span>
+      </div>
+
+      <form id="productForm" class="form-grid">
+        <label class="field name-field">
+          <span>Product name</span>
+          <input id="productName" type="text" placeholder="e.g. Rice bag" required maxlength="40">
+        </label>
+        <label class="field">
+          <span>Price (₹)</span>
+          <input id="productPrice" type="number" min="0.01" step="0.01" placeholder="120" required>
+        </label>
+        <label class="field">
+          <span>Quantity</span>
+          <input id="productQuantity" type="number" min="0.01" step="0.01" placeholder="1" required>
+        </label>
+        <label class="field">
+          <span>Unit</span>
+          <select id="productUnit">
+            <option value="kg">Kilogram (kg)</option>
+            <option value="g">Gram (g)</option>
+            <option value="L">Litre (L)</option>
+            <option value="ml">Millilitre (ml)</option>
+            <option value="piece">Piece</option>
+          </select>
+        </label>
+        <button class="add-button" type="submit">+ Add product</button>
+      </form>
+      <p id="formMessage" class="form-message" aria-live="polite"></p>
+    </section>
+
+    <section class="results-section">
+      <div class="section-heading">
+        <div>
+          <h3>Your comparison</h3>
+          <p>Lower unit price means better value.</p>
+        </div>
+        <button id="clearButton" class="clear-button" type="button">Clear all</button>
+      </div>
+
+      <div id="bestBuy" class="best-buy empty-state">
+        <div class="trophy">★</div>
+        <div>
+          <span class="best-label">BEST BUY</span>
+          <h3>No products added yet</h3>
+          <p>Add at least two products with matching units to compare.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Quantity</th>
+              <th>Price per unit</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="productTable">
+            <tr class="empty-row"><td colspan="6">Your products will appear here.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tip">Tip: Compare kg with g, or L with ml. Pieces can only be compared with pieces.</p>
+    </section>
+  </main>
+
+  <footer>PricePerUnit <span>·</span> Make every rupee count.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
